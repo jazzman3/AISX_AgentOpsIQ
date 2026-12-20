@@ -1,0 +1,652 @@
+{
+  "external": {
+    "id": "9828d268f046424d8a08f3dab4684373",
+    "tenant": "demo",
+    "agent": "PatentIQ",
+    "revision": "demo-v1",
+    "classification": "synthetic",
+    "mode": "external",
+    "scenario": "success",
+    "status": "succeeded",
+    "step": 0,
+    "attempt": 0,
+    "max_attempts": 3,
+    "next_at": 1797738386.3137825,
+    "created": 1797738386.3137825,
+    "finished": 1797738386.344877,
+    "parent_run": null,
+    "root_span": null,
+    "spans": [
+      {
+        "attempt": 1,
+        "cost_usd": null,
+        "decision": "retrieve_then_answer",
+        "ended": 1797738386.33616,
+        "error_code": null,
+        "input_tokens": null,
+        "kind": "decision",
+        "name": "plan",
+        "output_tokens": null,
+        "parent_id": null,
+        "service": "orchestrator",
+        "span_id": "0161be842fb74d91",
+        "started": 1797738386.315796,
+        "status": "ok"
+      },
+      {
+        "attempt": 1,
+        "cost_usd": null,
+        "decision": null,
+        "ended": 1797738386.32613,
+        "error_code": null,
+        "input_tokens": null,
+        "kind": "tool",
+        "name": "retrieve",
+        "output_tokens": null,
+        "parent_id": "0161be842fb74d91",
+        "service": "retriever",
+        "span_id": "ef9d79b852494ea8",
+        "started": 1797738386.3160024,
+        "status": "ok"
+      },
+      {
+        "attempt": 1,
+        "cost_usd": 0.00022,
+        "decision": null,
+        "ended": 1797738386.33153,
+        "error_code": null,
+        "input_tokens": 120,
+        "kind": "llm",
+        "name": "generate",
+        "output_tokens": 35,
+        "parent_id": "0161be842fb74d91",
+        "service": "orchestrator",
+        "span_id": "5da1487265ca4591",
+        "started": 1797738386.3315253,
+        "status": "ok"
+      }
+    ],
+    "checkpoints": [],
+    "usage": {
+      "input_tokens": 120,
+      "output_tokens": 35,
+      "known_cost_usd": 0.00022,
+      "unknown_usage_spans": 0,
+      "unknown_cost_spans": 0
+    }
+  },
+  "fixtures": [
+    {
+      "id": "36973a9ba9cf4e94be61507d0e944633",
+      "tenant": "demo",
+      "agent": "demo-agent",
+      "revision": "v1",
+      "classification": "synthetic",
+      "mode": "demo",
+      "scenario": "success",
+      "status": "succeeded",
+      "step": 4,
+      "attempt": 0,
+      "max_attempts": 3,
+      "next_at": 1797738387.2487862,
+      "created": 1797738386.348111,
+      "finished": 1797738387.2487862,
+      "parent_run": null,
+      "root_span": "a9f55638dca944f9",
+      "spans": [
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": null,
+          "ended": 1797738387.2487862,
+          "error_code": null,
+          "input_tokens": null,
+          "kind": "workflow",
+          "name": "workflow",
+          "output_tokens": null,
+          "parent_id": null,
+          "service": "demo-agent",
+          "span_id": "a9f55638dca944f9",
+          "started": 1797738386.348111,
+          "status": "ok"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": "retrieve_then_generate",
+          "ended": 1797738386.4248936,
+          "error_code": null,
+          "input_tokens": null,
+          "kind": "decision",
+          "name": "plan",
+          "output_tokens": null,
+          "parent_id": "a9f55638dca944f9",
+          "service": "demo-agent",
+          "span_id": "494366719f374cef",
+          "started": 1797738386.424865,
+          "status": "ok"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": null,
+          "ended": 1797738386.7335908,
+          "error_code": null,
+          "input_tokens": null,
+          "kind": "tool",
+          "name": "retrieve",
+          "output_tokens": null,
+          "parent_id": "a9f55638dca944f9",
+          "service": "demo-agent",
+          "span_id": "66d1f4da9e8f4db5",
+          "started": 1797738386.7335615,
+          "status": "ok"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": 0.00022,
+          "decision": null,
+          "ended": 1797738387.0429022,
+          "error_code": null,
+          "input_tokens": 120,
+          "kind": "llm",
+          "name": "generate",
+          "output_tokens": 35,
+          "parent_id": "a9f55638dca944f9",
+          "service": "demo-agent",
+          "span_id": "7483eba5a1644648",
+          "started": 1797738387.0428238,
+          "status": "ok"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": null,
+          "ended": 1797738387.2488086,
+          "error_code": null,
+          "input_tokens": null,
+          "kind": "task",
+          "name": "validate",
+          "output_tokens": null,
+          "parent_id": "a9f55638dca944f9",
+          "service": "demo-agent",
+          "span_id": "b92fca8336aa4cfe",
+          "started": 1797738387.2487862,
+          "status": "ok"
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": 1,
+          "state": {
+            "completed_step": "plan",
+            "fixture": true,
+            "next_step": "retrieve"
+          },
+          "created": 1797738386.424865
+        },
+        {
+          "step": 2,
+          "state": {
+            "completed_step": "retrieve",
+            "fixture": true,
+            "next_step": "generate"
+          },
+          "created": 1797738386.7335615
+        },
+        {
+          "step": 3,
+          "state": {
+            "completed_step": "generate",
+            "fixture": true,
+            "next_step": "validate"
+          },
+          "created": 1797738387.0428238
+        },
+        {
+          "step": 4,
+          "state": {
+            "completed_step": "validate",
+            "fixture": true,
+            "next_step": null
+          },
+          "created": 1797738387.2487862
+        }
+      ],
+      "usage": {
+        "input_tokens": 120,
+        "output_tokens": 35,
+        "known_cost_usd": 0.00022,
+        "unknown_usage_spans": 0,
+        "unknown_cost_spans": 0
+      }
+    },
+    {
+      "id": "59411ae92a8242c2b48416c41e0a30ed",
+      "tenant": "demo",
+      "agent": "demo-agent",
+      "revision": "v1",
+      "classification": "synthetic",
+      "mode": "demo",
+      "scenario": "transient",
+      "status": "succeeded",
+      "step": 4,
+      "attempt": 0,
+      "max_attempts": 3,
+      "next_at": 1797738387.4538343,
+      "created": 1797738386.3513753,
+      "finished": 1797738387.4538343,
+      "parent_run": null,
+      "root_span": "6e809b995e054a8f",
+      "spans": [
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": null,
+          "ended": 1797738387.4538343,
+          "error_code": null,
+          "input_tokens": null,
+          "kind": "workflow",
+          "name": "workflow",
+          "output_tokens": null,
+          "parent_id": null,
+          "service": "demo-agent",
+          "span_id": "6e809b995e054a8f",
+          "started": 1797738386.3513753,
+          "status": "ok"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": "retrieve_then_generate",
+          "ended": 1797738386.5275595,
+          "error_code": null,
+          "input_tokens": null,
+          "kind": "decision",
+          "name": "plan",
+          "output_tokens": null,
+          "parent_id": "6e809b995e054a8f",
+          "service": "demo-agent",
+          "span_id": "d05f8debe9954726",
+          "started": 1797738386.5275297,
+          "status": "ok"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": null,
+          "ended": 1797738386.8366275,
+          "error_code": "TRANSIENT",
+          "input_tokens": null,
+          "kind": "tool",
+          "name": "retrieve",
+          "output_tokens": null,
+          "parent_id": "6e809b995e054a8f",
+          "service": "demo-agent",
+          "span_id": "44e5a4c6d45841d6",
+          "started": 1797738386.8365967,
+          "status": "error"
+        },
+        {
+          "attempt": 2,
+          "cost_usd": null,
+          "decision": null,
+          "ended": 1797738387.1452045,
+          "error_code": null,
+          "input_tokens": null,
+          "kind": "tool",
+          "name": "retrieve",
+          "output_tokens": null,
+          "parent_id": "6e809b995e054a8f",
+          "service": "demo-agent",
+          "span_id": "c06c1462d3df41a9",
+          "started": 1797738387.145177,
+          "status": "ok"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": 0.00022,
+          "decision": null,
+          "ended": 1797738387.3518567,
+          "error_code": null,
+          "input_tokens": 120,
+          "kind": "llm",
+          "name": "generate",
+          "output_tokens": 35,
+          "parent_id": "6e809b995e054a8f",
+          "service": "demo-agent",
+          "span_id": "88fb3c6be9de4f9c",
+          "started": 1797738387.3518274,
+          "status": "ok"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": null,
+          "ended": 1797738387.4539697,
+          "error_code": null,
+          "input_tokens": null,
+          "kind": "task",
+          "name": "validate",
+          "output_tokens": null,
+          "parent_id": "6e809b995e054a8f",
+          "service": "demo-agent",
+          "span_id": "b126c6fa9ed543d4",
+          "started": 1797738387.4538343,
+          "status": "ok"
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": 1,
+          "state": {
+            "completed_step": "plan",
+            "fixture": true,
+            "next_step": "retrieve"
+          },
+          "created": 1797738386.5275297
+        },
+        {
+          "step": 2,
+          "state": {
+            "completed_step": "retrieve",
+            "fixture": true,
+            "next_step": "generate"
+          },
+          "created": 1797738387.145177
+        },
+        {
+          "step": 3,
+          "state": {
+            "completed_step": "generate",
+            "fixture": true,
+            "next_step": "validate"
+          },
+          "created": 1797738387.3518274
+        },
+        {
+          "step": 4,
+          "state": {
+            "completed_step": "validate",
+            "fixture": true,
+            "next_step": null
+          },
+          "created": 1797738387.4538343
+        }
+      ],
+      "usage": {
+        "input_tokens": 120,
+        "output_tokens": 35,
+        "known_cost_usd": 0.00022,
+        "unknown_usage_spans": 0,
+        "unknown_cost_spans": 0
+      }
+    },
+    {
+      "id": "20abdd61d03b4c2f801f2f11dab5a64a",
+      "tenant": "demo",
+      "agent": "demo-agent",
+      "revision": "v1",
+      "classification": "synthetic",
+      "mode": "demo",
+      "scenario": "permanent",
+      "status": "failed",
+      "step": 1,
+      "attempt": 1,
+      "max_attempts": 3,
+      "next_at": 1797738386.9388902,
+      "created": 1797738386.3578076,
+      "finished": 1797738386.9388902,
+      "parent_run": null,
+      "root_span": "8d9255409dbe4ffa",
+      "spans": [
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": null,
+          "ended": 1797738386.9388902,
+          "error_code": "WORKFLOW_FAILED",
+          "input_tokens": null,
+          "kind": "workflow",
+          "name": "workflow",
+          "output_tokens": null,
+          "parent_id": null,
+          "service": "demo-agent",
+          "span_id": "8d9255409dbe4ffa",
+          "started": 1797738386.3578076,
+          "status": "error"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": "retrieve_then_generate",
+          "ended": 1797738386.6309257,
+          "error_code": null,
+          "input_tokens": null,
+          "kind": "decision",
+          "name": "plan",
+          "output_tokens": null,
+          "parent_id": "8d9255409dbe4ffa",
+          "service": "demo-agent",
+          "span_id": "5edb164e514c4810",
+          "started": 1797738386.6308968,
+          "status": "ok"
+        },
+        {
+          "attempt": 1,
+          "cost_usd": null,
+          "decision": null,
+          "ended": 1797738386.938927,
+          "error_code": "PERMANENT",
+          "input_tokens": null,
+          "kind": "tool",
+          "name": "retrieve",
+          "output_tokens": null,
+          "parent_id": "8d9255409dbe4ffa",
+          "service": "demo-agent",
+          "span_id": "51e8a1b1e4694637",
+          "started": 1797738386.9388902,
+          "status": "error"
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": 1,
+          "state": {
+            "completed_step": "plan",
+            "fixture": true,
+            "next_step": "retrieve"
+          },
+          "created": 1797738386.6308968
+        }
+      ],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "known_cost_usd": 0,
+        "unknown_usage_spans": 0,
+        "unknown_cost_spans": 0
+      }
+    }
+  ],
+  "recovered": {
+    "id": "87ab7227f1b14521b00f616cb7f0eba8",
+    "tenant": "demo",
+    "agent": "demo-agent",
+    "revision": "v1",
+    "classification": "synthetic",
+    "mode": "demo",
+    "scenario": "success",
+    "status": "succeeded",
+    "step": 4,
+    "attempt": 0,
+    "max_attempts": 3,
+    "next_at": 1797738387.7622237,
+    "created": 1797738387.4902587,
+    "finished": 1797738387.7622237,
+    "parent_run": "20abdd61d03b4c2f801f2f11dab5a64a",
+    "root_span": "8326b4797ca04673",
+    "spans": [
+      {
+        "attempt": 1,
+        "cost_usd": null,
+        "decision": null,
+        "ended": 1797738387.7622237,
+        "error_code": null,
+        "input_tokens": null,
+        "kind": "workflow",
+        "name": "workflow",
+        "output_tokens": null,
+        "parent_id": null,
+        "service": "demo-agent",
+        "span_id": "8326b4797ca04673",
+        "started": 1797738387.4902587,
+        "status": "ok"
+      },
+      {
+        "attempt": 1,
+        "cost_usd": null,
+        "decision": null,
+        "ended": 1797738387.556827,
+        "error_code": null,
+        "input_tokens": null,
+        "kind": "tool",
+        "name": "retrieve",
+        "output_tokens": null,
+        "parent_id": "8326b4797ca04673",
+        "service": "demo-agent",
+        "span_id": "c56aba6d17aa4438",
+        "started": 1797738387.5567973,
+        "status": "ok"
+      },
+      {
+        "attempt": 1,
+        "cost_usd": 0.00022,
+        "decision": null,
+        "ended": 1797738387.6594832,
+        "error_code": null,
+        "input_tokens": 120,
+        "kind": "llm",
+        "name": "generate",
+        "output_tokens": 35,
+        "parent_id": "8326b4797ca04673",
+        "service": "demo-agent",
+        "span_id": "289a7364855c4f5e",
+        "started": 1797738387.6594536,
+        "status": "ok"
+      },
+      {
+        "attempt": 1,
+        "cost_usd": null,
+        "decision": null,
+        "ended": 1797738387.7624724,
+        "error_code": null,
+        "input_tokens": null,
+        "kind": "task",
+        "name": "validate",
+        "output_tokens": null,
+        "parent_id": "8326b4797ca04673",
+        "service": "demo-agent",
+        "span_id": "e6acf1b6e94c439e",
+        "started": 1797738387.7622237,
+        "status": "ok"
+      }
+    ],
+    "checkpoints": [
+      {
+        "step": 1,
+        "state": {
+          "completed_step": "plan",
+          "fixture": true,
+          "next_step": "retrieve"
+        },
+        "created": 1797738386.6308968
+      },
+      {
+        "step": 2,
+        "state": {
+          "completed_step": "retrieve",
+          "fixture": true,
+          "next_step": "generate"
+        },
+        "created": 1797738387.5567973
+      },
+      {
+        "step": 3,
+        "state": {
+          "completed_step": "generate",
+          "fixture": true,
+          "next_step": "validate"
+        },
+        "created": 1797738387.6594536
+      },
+      {
+        "step": 4,
+        "state": {
+          "completed_step": "validate",
+          "fixture": true,
+          "next_step": null
+        },
+        "created": 1797738387.7622237
+      }
+    ],
+    "usage": {
+      "input_tokens": 120,
+      "output_tokens": 35,
+      "known_cost_usd": 0.00022,
+      "unknown_usage_spans": 0,
+      "unknown_cost_spans": 0
+    }
+  },
+  "slo": [
+    {
+      "policy": {
+        "agent": "demo-agent",
+        "min_samples": 3,
+        "p95_ms": 5000.0,
+        "success_target": 0.99,
+        "window_seconds": 3600
+      },
+      "observed": {
+        "window_seconds": 3600,
+        "completed": 4,
+        "succeeded": 3,
+        "failed": 1,
+        "success_rate": 0.75,
+        "p95_ms": 1102.46,
+        "truncated": false
+      },
+      "state": "breach",
+      "error_budget_consumed": 25.0
+    }
+  ],
+  "alerts": [
+    {
+      "id": "43f4a8da3ed24c2ab44a02f7e5ab4345",
+      "tenant": "demo",
+      "agent": "demo-agent",
+      "kind": "availability",
+      "status": "open",
+      "opened": 1797738387.8236723,
+      "closed": null,
+      "acked": null,
+      "actor": null
+    }
+  ],
+  "summary": {
+    "window_seconds": 3600,
+    "completed": 5,
+    "succeeded": 4,
+    "failed": 1,
+    "success_rate": 0.8,
+    "p95_ms": 1102.46,
+    "error_spans": 3,
+    "retry_attempt_spans": 1,
+    "truncated": false,
+    "input_tokens": 480,
+    "output_tokens": 140,
+    "known_cost_usd": 0.00088,
+    "unknown_usage_spans": 0,
+    "unknown_cost_spans": 0
+  }
+}

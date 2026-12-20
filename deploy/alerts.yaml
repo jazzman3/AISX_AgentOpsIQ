@@ -1,0 +1,18 @@
+groups:
+  - name: agentopsiq
+    rules:
+      - alert: AgentSLOBreached
+        expr: agentopsiq_breached_slos > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "Agent SLO breached; inspect tenant dashboard"}
+      - alert: AgentOpsScrapeFailed
+        expr: up{job="agentopsiq"} == 0
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "AgentOpsIQ scrape unavailable"}
+      - alert: AgentOpsSummaryTruncated
+        expr: agentopsiq_summary_truncated > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "Metric window exceeded evidence cap"}

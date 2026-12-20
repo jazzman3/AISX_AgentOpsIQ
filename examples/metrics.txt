@@ -1,0 +1,24 @@
+# TYPE agentopsiq_completed_runs_1h gauge
+agentopsiq_completed_runs_1h 5
+# TYPE agentopsiq_failed_runs_1h gauge
+agentopsiq_failed_runs_1h 1
+# TYPE agentopsiq_error_spans_1h gauge
+agentopsiq_error_spans_1h 3
+# TYPE agentopsiq_retry_spans_1h gauge
+agentopsiq_retry_spans_1h 1
+# TYPE agentopsiq_known_cost_usd_1h gauge
+agentopsiq_known_cost_usd_1h 0.00088
+# TYPE agentopsiq_output_tokens_1h gauge
+agentopsiq_output_tokens_1h 140
+# TYPE agentopsiq_open_alerts gauge
+agentopsiq_open_alerts 1
+# TYPE agentopsiq_breached_slos gauge
+agentopsiq_breached_slos 1
+# TYPE agentopsiq_insufficient_slos gauge
+agentopsiq_insufficient_slos 0
+# TYPE agentopsiq_summary_truncated gauge
+agentopsiq_summary_truncated 0
+# TYPE agentopsiq_p95_run_seconds_1h gauge
+agentopsiq_p95_run_seconds_1h 1.10246
+# TYPE agentopsiq_success_rate_1h gauge
+agentopsiq_success_rate_1h 0.8

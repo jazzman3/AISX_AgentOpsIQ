@@ -1,0 +1,175 @@
+{
+  "title": "AISX AgentOpsIQ",
+  "uid": "aisx-agentopsiq",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Completed runs (1h)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "agentops-prom"
+      },
+      "targets": [
+        {
+          "expr": "agentopsiq_completed_runs_1h",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Success rate (1h)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "agentops-prom"
+      },
+      "targets": [
+        {
+          "expr": "agentopsiq_success_rate_1h",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "p95 run duration (1h)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "agentops-prom"
+      },
+      "targets": [
+        {
+          "expr": "agentopsiq_p95_run_seconds_1h",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Open alerts",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "agentops-prom"
+      },
+      "targets": [
+        {
+          "expr": "agentopsiq_open_alerts",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Known token cost (USD)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "agentops-prom"
+      },
+      "targets": [
+        {
+          "expr": "agentopsiq_known_cost_usd_1h",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Retry spans (1h)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "agentops-prom"
+      },
+      "targets": [
+        {
+          "expr": "agentopsiq_retry_spans_1h",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    }
+  ]
+}

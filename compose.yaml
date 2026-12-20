@@ -1,0 +1,14 @@
+services:
+  gateway:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      - AGENTOPSIQ_TOKENS
+      - AGENTOPSIQ_DB=/app/state/agentops.db
+    volumes: ["agentops-state:/app/state"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  agentops-state:
